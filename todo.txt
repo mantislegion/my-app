@@ -13,6 +13,6 @@ Data:
 - Add JSON import with options to choose specific data to import.
 
 Journals:
-- Add journal creation.
+- Add journal creation. (right now button just does a popup)
 - Link journal entries to one or more members.
 - Implement basic journal entry CRUD.

@@ -1,16 +1,16 @@
 :root {
   font-family: system-ui, 'Segoe UI', sans-serif;
-  color: #302d35;
-  background: #f7f5f8;
+  color: #352d33;
+  background: #f8f5f7;
   line-height: 1.55;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  --color-accent: #76558e;
-  --color-accent-dark: #604276;
+  --color-accent: #c47092;
+  --color-accent-dark: #76425d;
   --color-accent-soft: #eee7f3;
   --color-border: #e6e0e9;
-  --color-muted: #716b77;
+  --color-muted: #776b70;
   --color-surface: #fff;
 }
 
@@ -25,10 +25,10 @@ body {
   background:
     radial-gradient(
       ellipse at 85% 4%,
-      rgb(236 226 244 / 55%),
+      rgba(244, 226, 233, 0.55),
       transparent 31rem
     ),
-    #f7f5f8;
+    #f8f5f7;
 }
 
 button,
@@ -44,7 +44,7 @@ button {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgb(118 85 142 / 35%);
+  outline: 3px solid rgba(142, 85, 114, 0.35);
   outline-offset: 2px;
 }
 
@@ -82,7 +82,7 @@ textarea:focus-visible {
 }
 
 .export-message {
-  color: #416d54;
+  color: #6d4164;
   font-size: 0.9rem;
 }
 

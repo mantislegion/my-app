@@ -4,7 +4,6 @@
   border-radius: 12px;
   background: var(--color-surface);
   padding: 15px 16px;
-  box-shadow: 0 5px 16px rgb(52 37 63 / 3%);
 }
 
 .member-card h2 {

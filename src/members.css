@@ -48,7 +48,6 @@
   border-radius: 14px;
   background: var(--color-surface);
   padding: 20px;
-  box-shadow: 0 8px 24px rgb(52 37 63 / 4%);
 }
 
 .member-form-title,
@@ -89,7 +88,6 @@
 .member-form input:focus,
 .member-form textarea:focus {
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgb(118 85 142 / 10%);
   outline: 0;
 }
 
