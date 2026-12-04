@@ -1,9 +1,18 @@
-add system profile page
-add terminology preferences + save them to storage
-add specific settings; fonts, dark mode, accent colors (alter specific?)
-hide add member form behind a button / basically compact ui a little bit
-add more member customization
-member directory card size options
-add active/front logic
-import json 
-add journalling page
+System:
+- Add a system profile page with name, tag, description, and optional stats.
+- Add terminology preferences and persist them to local storage.
+- Add settings for fonts, dark mode, accent colors, and other selected options.
+
+Members:
+- Hide the add-member form behind a button to reduce interface clutter.
+- Expand member customization with icons, colors, pronouns, and banners.
+- Add member directory card-size options.
+- Add active/front tracking, starting with one active member and supporting multiple later.
+
+Data:
+- Add JSON import with options to choose specific data to import.
+
+Journals:
+- Add journal creation.
+- Link journal entries to one or more members.
+- Implement basic journal entry CRUD.
