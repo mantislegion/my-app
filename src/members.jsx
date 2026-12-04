@@ -1,10 +1,26 @@
 import './member.css';
 
-export default function Member({ name, details, roles, onEdit, onDelete }) {
+export default function Member({
+  name,
+  details,
+  roles,
+  pronouns,
+  onEdit,
+  onDelete,
+}) {
   return (
     <article className="member-card">
       <h2>{name}</h2>
-      {details && <p className="member-details">{details}</p>}
+      {pronouns && (
+        <p>
+          <strong>Pronouns:</strong> {pronouns}
+        </p>
+      )}
+      {details && (
+        <p>
+          <strong>Description:</strong> {details}
+        </p>
+      )}
       {roles && (
         <p>
           <strong>System roles:</strong> {roles}

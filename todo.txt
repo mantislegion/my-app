@@ -8,9 +8,12 @@ Members:
 - Expand member customization with icons, colors, pronouns, and banners.
 - Add member directory card-size options.
 - Add active/front tracking, starting with one active member and supporting multiple later.
+- add confirmation for member deletion, possible (recently deleted section)
+- member sharing? like you share the id and you can plug it in and view a read only copy of it
 
 Data:
 - Add JSON import with options to choose specific data to import.
+- eventually, sync to a server
 
 Journals:
 - Add journal creation. (right now button just does a popup)

@@ -1,13 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Member from '../members.jsx';
 
 export default function Members({ members, onSaveMember, onDeleteMember }) {
-  const [form, setForm] = useState({ name: '', details: '', roles: '' });
+  const memberDialogRef = useRef(null);
+  const [form, setForm] = useState({
+    name: '',
+    details: '',
+    roles: '',
+    pronouns: '',
+  });
   const [editingId, setEditingId] = useState(null);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
+  useEffect(() => {
+    const dialog = memberDialogRef.current;
+    if (!dialog) return;
+
+    if (isFormOpen && !dialog.open) dialog.showModal();
+    if (!isFormOpen && dialog.open) dialog.close();
+  }, [isFormOpen]);
 
   const resetForm = () => {
-    setForm({ name: '', details: '', roles: '' });
+    setForm({ name: '', details: '', roles: '', pronouns: '' });
     setEditingId(null);
+  };
+
+  const closeForm = () => {
+    resetForm();
+    setIsFormOpen(false);
   };
 
   const handleSubmit = (event) => {
@@ -20,10 +40,11 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
         name,
         details: form.details.trim(),
         roles: form.roles.trim(),
+        pronouns: form.pronouns.trim(),
       },
       editingId,
     );
-    resetForm();
+    closeForm();
   };
 
   const startEditing = (member) => {
@@ -31,86 +52,111 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
       name: member.name,
       details: member.details,
       roles: member.roles,
+      pronouns: member.pronouns ?? '',
     });
     setEditingId(member.id);
+    setIsFormOpen(true);
   };
 
   return (
     <section className="members-page" aria-labelledby="members-heading">
       <header className="members-header">
         <div>
-          <h1 id="members-heading">Headmates</h1>
+          <h1 id="members-heading">Members</h1>
           <p className="page-description">
-            Names, notes, and roles for your headmates.
+            add members to your system; customize them to your will
           </p>
         </div>
-        <span className="member-count">
-          {members.length} {members.length === 1 ? 'headmate' : 'headmates'}
-        </span>
+        <div className="members-header-actions">
+          <span className="member-count">
+            {members.length} {members.length === 1 ? 'Member' : 'Members'}
+          </span>
+          <button
+            className="button-primary"
+            type="button"
+            onClick={() => {
+              resetForm();
+              setIsFormOpen(true);
+            }}
+          >
+            Add Member
+          </button>
+        </div>
       </header>
       <div className="members-workspace">
-        <form className="member-form" onSubmit={handleSubmit}>
-          <div className="form-heading">
-            <h2 className="member-form-title">
-              {editingId == null ? 'Add a headmate' : 'Edit headmate'}
-            </h2>
-            <p>Add notes. Roles are optional.</p>
-          </div>
-          <label>
-            Name
-            <input
-              autoComplete="name"
-              onChange={(event) =>
-                setForm({ ...form, name: event.target.value })
-              }
-              placeholder="Name"
-              required
-              value={form.name}
-            />
-          </label>
-          <label>
-            Notes
-            <textarea
-              onChange={(event) =>
-                setForm({ ...form, details: event.target.value })
-              }
-              placeholder="Notes about this headmate"
-              rows={3}
-              value={form.details}
-            />
-          </label>
-          <label>
-            System roles
-            <input
-              onChange={(event) =>
-                setForm({ ...form, roles: event.target.value })
-              }
-              placeholder="e.g. host, protector"
-              value={form.roles}
-            />
-          </label>
-          <div className="member-actions">
-            <button className="button-primary" type="submit">
-              {editingId == null ? 'Add headmate' : 'Save changes'}
-            </button>
-            {editingId != null && (
+        <dialog
+          aria-labelledby="member-form-heading"
+          className="member-dialog"
+          onClose={closeForm}
+          ref={memberDialogRef}
+        >
+          <form className="member-form" onSubmit={handleSubmit}>
+            <div className="form-heading">
+              <h2 className="member-form-title" id="member-form-heading">
+                {editingId == null ? 'Add a Member' : 'Edit Member'}
+              </h2>
+              <p>Add notes. Roles are optional.</p>
+            </div>
+            <label>
+              Name
+              <input
+                autoComplete="name"
+                autoFocus
+                onChange={(event) =>
+                  setForm({ ...form, name: event.target.value })
+                }
+                placeholder="Name"
+                required
+                value={form.name}
+              />
+            </label>
+            <label>
+              Pronouns
+              <input
+                onChange={(event) =>
+                  setForm({ ...form, pronouns: event.target.value })
+                }
+                placeholder="e.g. she/her, it/its"
+                value={form.pronouns}
+              />
+            </label>
+            <label>
+              Notes
+              <textarea
+                onChange={(event) =>
+                  setForm({ ...form, details: event.target.value })
+                }
+                placeholder="Notes about this Member"
+                rows={2}
+                value={form.details}
+              />
+            </label>
+            <label>
+              System roles
+              <input
+                onChange={(event) =>
+                  setForm({ ...form, roles: event.target.value })
+                }
+                placeholder="e.g. host, protector"
+                value={form.roles}
+              />
+            </label>
+            <div className="member-actions">
+              <button className="button-primary" type="submit">
+                {editingId == null ? 'Add Member' : 'Save changes'}
+              </button>
               <button
                 className="button-secondary"
                 type="button"
-                onClick={resetForm}
+                onClick={closeForm}
               >
                 Cancel
               </button>
-            )}
-          </div>
-        </form>
-        <section className="directory" aria-labelledby="directory-heading">
-          <div className="directory-heading">
-            <div>
-              <h2 id="directory-heading">In this system</h2>
-              <p>Headmates you've added</p>
             </div>
-          </div>
+          </form>
+        </dialog>
+        <section className="directory" aria-labelledby="directory-heading">
+         
           <div className="members-list" id="members-list">
             {members.length ? (
               members.map((member) => (
@@ -119,17 +165,16 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
                   name={member.name}
                   details={member.details}
                   roles={member.roles}
+                  pronouns={member.pronouns}
                   onEdit={() => startEditing(member)}
                   onDelete={() => {
-                    if (editingId === member.id) resetForm();
+                    if (editingId === member.id) closeForm();
                     onDeleteMember(member.id);
                   }}
                 />
               ))
             ) : (
-              <p className="empty-state">
-                No headmates yet. Add someone with the form.
-              </p>
+              <p className="empty-state">no members</p>
             )}
           </div>
         </section>

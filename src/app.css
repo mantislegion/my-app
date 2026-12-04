@@ -1,9 +1,10 @@
 :root {
-  font-family: system-ui, 'Segoe UI', sans-serif;
+  font-family: 'Times New Roman', system-ui, 'Segoe UI', sans-serif;
   color: #352d33;
   background: #f8f5f7;
   line-height: 1.55;
   font-synthesis: none;
+  letter-spacing: 0.03em;
   text-rendering: optimizeLegibility;
 
   --color-accent: #c47092;
@@ -12,6 +13,7 @@
   --color-border: #e6e0e9;
   --color-muted: #776b70;
   --color-surface: #fff;
+  
 }
 
 * {
@@ -59,14 +61,6 @@ textarea:focus-visible {
   padding: 48px clamp(24px, 5vw, 72px);
 }
 
-.eyebrow {
-  margin: 0 0 6px;
-  color: var(--color-accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 
 .page-description {
   margin: 6px 0 0;

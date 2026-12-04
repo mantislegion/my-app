@@ -14,12 +14,18 @@
   padding-bottom: 20px;
 }
 
+.members-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .members-header h1,
 .placeholder-header h1 {
   margin: 0;
   font-size: 2.15rem;
   font-weight: 650;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.045em;
   line-height: 1.2;
 }
 
@@ -35,10 +41,24 @@
 }
 
 .members-workspace {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: 30px;
+  display: block;
+}
+
+.member-dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  max-height: 90vh;
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  padding: 0;
+  color: inherit;
+}
+
+.member-dialog::backdrop {
+  background: rgb(35 27 37 / 45%);
 }
 
 .member-form {
@@ -122,7 +142,7 @@
 
 .directory {
   min-width: 0;
-  padding-top: 12px;
+  padding-top: 0;
 }
 
 .directory-heading {
@@ -145,23 +165,20 @@
 }
 
 @media (max-width: 1000px) {
-  .members-workspace {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }
-
   .member-form {
     padding: 18px;
-  }
-
-  .directory {
-    padding-top: 0;
   }
 }
 
 @media (max-width: 520px) {
   .members-header {
+    flex-direction: column;
     align-items: flex-start;
+  }
+
+  .members-header-actions {
+    align-self: flex-start;
+    flex-wrap: wrap;
   }
 
   .members-header h1,
@@ -170,6 +187,6 @@
   }
 
   .member-count {
-    margin-top: 22px;
+    margin-top: 0;
   }
 }

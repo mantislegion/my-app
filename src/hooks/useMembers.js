@@ -24,6 +24,7 @@ function loadSavedMembers() {
         name: typeof member.name === 'string' ? member.name : '',
         details: typeof member.details === 'string' ? member.details : '',
         roles: typeof member.roles === 'string' ? member.roles : '',
+        pronouns: typeof member.pronouns === 'string' ? member.pronouns : '',
       };
     });
 
