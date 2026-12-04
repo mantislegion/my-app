@@ -1,0 +1,38 @@
+.placeholder-header {
+  margin-bottom: 27px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 20px;
+}
+
+.placeholder-card {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  max-width: 640px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  padding: 22px;
+  box-shadow: 0 8px 24px rgb(52 37 63 / 4%);
+}
+
+.placeholder-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.placeholder-card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.placeholder-card .button-primary {
+  margin-top: 8px;
+}
+
+.placeholder-card .storage-error,
+.placeholder-card .export-message {
+  margin: 4px 0 0;
+}

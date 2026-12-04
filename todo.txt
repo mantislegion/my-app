@@ -1,0 +1,9 @@
+add system profile page
+add terminology preferences + save them to storage
+add specific settings; fonts, dark mode, accent colors (alter specific?)
+hide add member form behind a button / basically compact ui a little bit
+add more member customization
+member directory card size options
+add active/front logic
+import json 
+add journalling page
