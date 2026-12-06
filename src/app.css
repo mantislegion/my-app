@@ -1,19 +1,122 @@
 :root {
+  font-size: var(--app-font-size, 16px);
   font-family: 'Times New Roman', system-ui, 'Segoe UI', sans-serif;
-  color: #352d33;
-  background: #f8f5f7;
+  color: var(--color-text);
+  background: var(--color-background);
   line-height: 1.55;
   font-synthesis: none;
   letter-spacing: 0.03em;
   text-rendering: optimizeLegibility;
 
+  color-scheme: light;
+  --color-background: #f8f5f7;
+  --color-background-glow: rgb(244 226 233 / 55%);
+  --color-text: #352d33;
+  --color-strong: #51485a;
+  --color-muted: #776b70;
+  --color-surface: #fff;
+  --color-surface-raised: #fcf9fd;
+  --color-surface-muted: #f7f2fa;
+  --color-surface-subtle: #f0ebf4;
+  --color-border: #e6e0e9;
+  --color-border-strong: #ded7e2;
   --color-accent: #c47092;
   --color-accent-dark: #76425d;
   --color-accent-soft: #eee7f3;
-  --color-border: #e6e0e9;
-  --color-muted: #776b70;
+  --color-sidebar-background: rgb(250 248 251 / 92%);
+  --color-nav-text: #625c68;
+  --color-nav-hover-text: #352b3d;
+  --color-input-background: #fdfcfe;
+  --color-error: #8a2f46;
+  --color-error-background: #fff1f3;
+  --color-error-border: #a33b55;
+  --color-success: #6d4164;
+  --color-focus: rgba(142, 85, 114, 0.65);
+  --color-button-text: #fff;
+  --color-button-hover-text: #fff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #17151a;
+  --color-background-glow: transparent;
+  --color-text: #f0ebf2;
+  --color-strong: #f4edf6;
+  --color-muted: #c0b7c5;
+  --color-surface: #242128;
+  --color-surface-raised: #29252d;
+  --color-surface-muted: #332d38;
+  --color-surface-subtle: #39323e;
+  --color-border: #4a424f;
+  --color-border-strong: #625868;
+  --color-accent: #a94b73;
+  --color-accent-dark: #f0b5cd;
+  --color-accent-soft: #49313f;
+  --color-sidebar-background: rgb(31 28 35 / 96%);
+  --color-nav-text: #d3cbd8;
+  --color-nav-hover-text: #fff;
+  --color-input-background: #2b2630;
+  --color-error: #ffc2ce;
+  --color-error-background: #3a2028;
+  --color-error-border: #ff829b;
+  --color-success: #e6b1d0;
+  --color-focus: #f0b5cd;
+  --color-button-hover-text: #381b28;
+}
+
+:root[data-contrast='high'] {
+  --color-background: #fff;
+  --color-background-glow: transparent;
+  --color-text: #000;
+  --color-strong: #000;
+  --color-muted: #252027;
   --color-surface: #fff;
-  
+  --color-surface-raised: #fff;
+  --color-surface-muted: #f2f2f2;
+  --color-surface-subtle: #e8e8e8;
+  --color-border: #343039;
+  --color-border-strong: #000;
+  --color-accent: #71002f;
+  --color-accent-dark: #4d0021;
+  --color-accent-soft: #ffe3ee;
+  --color-sidebar-background: #fff;
+  --color-nav-text: #17131a;
+  --color-nav-hover-text: #000;
+  --color-input-background: #fff;
+  --color-error: #760018;
+  --color-error-background: #fff0f2;
+  --color-error-border: #760018;
+  --color-success: #3f1240;
+  --color-focus: #000;
+  --color-button-text: #fff;
+  --color-button-hover-text: #fff;
+}
+
+:root[data-theme='dark'][data-contrast='high'] {
+  --color-background: #000;
+  --color-text: #fff;
+  --color-strong: #fff;
+  --color-muted: #f0f0f0;
+  --color-surface: #000;
+  --color-surface-raised: #000;
+  --color-surface-muted: #111;
+  --color-surface-subtle: #1c1c1c;
+  --color-border: #fff;
+  --color-border-strong: #fff;
+  --color-accent: #ffdf00;
+  --color-accent-dark: #ffdf00;
+  --color-accent-soft: #302900;
+  --color-sidebar-background: #000;
+  --color-nav-text: #fff;
+  --color-nav-hover-text: #ffdf00;
+  --color-input-background: #000;
+  --color-error: #ff9aa8;
+  --color-error-background: #2b0008;
+  --color-error-border: #ff9aa8;
+  --color-success: #fff;
+  --color-focus: #ffdf00;
+  --color-button-text: #000;
+  --color-button-hover-text: #000;
 }
 
 * {
@@ -27,10 +130,10 @@ body {
   background:
     radial-gradient(
       ellipse at 85% 4%,
-      rgba(244, 226, 233, 0.55),
+      var(--color-background-glow),
       transparent 31rem
     ),
-    #f8f5f7;
+    var(--color-background);
 }
 
 button,
@@ -46,8 +149,16 @@ button {
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(142, 85, 114, 0.35);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+:root[data-contrast='high'] button,
+:root[data-contrast='high'] input,
+:root[data-contrast='high'] textarea,
+:root[data-contrast='high'] .member-card,
+:root[data-contrast='high'] .placeholder-card {
+  border-width: 2px;
 }
 
 .app-shell {
@@ -61,7 +172,6 @@ textarea:focus-visible {
   padding: 48px clamp(24px, 5vw, 72px);
 }
 
-
 .page-description {
   margin: 6px 0 0;
   color: var(--color-muted);
@@ -69,14 +179,14 @@ textarea:focus-visible {
 
 .storage-error {
   margin: 0 0 20px;
-  border-left: 3px solid #a33b55;
+  border-left: 3px solid var(--color-error-border);
   padding: 8px 12px;
-  color: #8a2f46;
-  background: #fff1f3;
+  color: var(--color-error);
+  background: var(--color-error-background);
 }
 
 .export-message {
-  color: #6d4164;
+  color: var(--color-success);
   font-size: 0.9rem;
 }
 
@@ -85,7 +195,7 @@ textarea:focus-visible {
   border: 1px solid var(--color-accent);
   border-radius: 9px;
   background: var(--color-accent);
-  color: white;
+  color: var(--color-button-text);
   padding: 8px 14px;
   font-weight: 600;
   transition:
@@ -95,6 +205,7 @@ textarea:focus-visible {
 
 .button-primary:hover {
   background: var(--color-accent-dark);
+  color: var(--color-button-hover-text);
   transform: translateY(-1px);
 }
 

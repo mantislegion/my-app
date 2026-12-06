@@ -1,46 +1,202 @@
 .member-card {
+  display: grid;
+  gap: 12px;
   margin-bottom: 10px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface);
-  padding: 15px 16px;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    var(--color-surface) 20%,
+    var(--color-surface-raised) 100%
+  );
+  padding: 14px;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.member-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
 }
 
 .member-card h2 {
   margin: 0;
-  font-size: 1rem;
+  overflow-wrap: anywhere;
+  font-size: 0.98rem;
   font-weight: 650;
   letter-spacing: -0.015em;
 }
 
-.member-card p {
-  margin: 6px 0 0;
-  color: var(--color-muted);
-  font-size: 0.9rem;
-  white-space: pre-wrap;
+.member-card-content {
+  display: grid;
+  min-width: 0;
+  gap: 11px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.member-card p strong {
-  color: #51485a;
+.member-card-top {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.member-avatar-0 {
+  background: linear-gradient(145deg, #f1e8fa, #d9c6eb);
+  color: #604977;
+}
+
+.member-avatar-1 {
+  background: linear-gradient(145deg, #fbe8ef, #edc4d5);
+  color: #8d4d69;
+}
+
+.member-avatar-2 {
+  background: linear-gradient(145deg, #e5f1f5, #c0dce5);
+  color: #416776;
+}
+
+.member-avatar-3 {
+  background: linear-gradient(145deg, #eaf3e8, #cde1c7);
+  color: #4b6c48;
+}
+
+.member-avatar-4 {
+  background: linear-gradient(145deg, #fbf0df, #eed6aa);
+  color: #80633b;
+}
+
+:root[data-contrast='high'] .member-avatar:not(.member-avatar-custom) {
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+:root[data-theme='dark'][data-contrast='high']
+  .member-avatar:not(.member-avatar-custom) {
+  border-color: #fff;
+  background: #000;
+  color: #fff;
+}
+
+:root[data-contrast='high'] .member-avatar-custom {
+  border: 2px solid #000;
+}
+
+:root[data-theme='dark'][data-contrast='high'] .member-avatar-custom {
+  border-color: #fff;
+}
+
+.member-card-heading {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.member-pronouns {
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-surface-subtle);
+  color: var(--color-muted);
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-card-chevron {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-left: auto;
+  transform: rotate(45deg);
+  border-top: 1.5px solid var(--color-muted);
+  border-right: 1.5px solid var(--color-muted);
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+.member-card-content:hover .member-card-chevron {
+  transform: translateX(2px) rotate(45deg);
+  border-color: var(--color-accent-dark);
+}
+
+.member-card-content:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.member-role-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.member-role-tag {
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-strong);
+  padding: 3px 8px;
+  font-size: 0.7rem;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.member-role-overflow {
+  background: var(--color-surface-subtle);
+  color: var(--color-muted);
 }
 
 .member-card .member-actions {
-  margin-top: 10px;
+  margin-top: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: 10px;
 }
 
 .member-card .member-actions button {
-  min-height: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-accent);
-  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  background: var(--color-surface-muted);
+  color: var(--color-strong);
+  padding: 5px 10px;
   font-size: 0.84rem;
   font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
 }
 
 .member-card .member-actions button:hover {
-  background: transparent;
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
   color: var(--color-accent-dark);
-  text-decoration: underline;
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const MEMBERS_STORAGE_KEY = 'members';
+const AVATAR_COLOR_PATTERN = /^#[\da-f]{6}$/i;
 
 function loadSavedMembers() {
   try {
@@ -25,6 +26,11 @@ function loadSavedMembers() {
         details: typeof member.details === 'string' ? member.details : '',
         roles: typeof member.roles === 'string' ? member.roles : '',
         pronouns: typeof member.pronouns === 'string' ? member.pronouns : '',
+        avatarColor:
+          typeof member.avatarColor === 'string' &&
+          AVATAR_COLOR_PATTERN.test(member.avatarColor)
+            ? member.avatarColor
+            : '',
       };
     });
 

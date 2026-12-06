@@ -9,12 +9,27 @@ export default function Page({
   members,
   onSaveMember,
   onDeleteMember,
+  fontSize,
+  onFontSizeChange,
+  darkMode,
+  onDarkModeChange,
+  highContrast,
+  onHighContrastChange,
 }) {
   switch (currentPage) {
     case 'profile':
       return <Profile />;
     case 'settings':
-      return <Settings />;
+      return (
+        <Settings
+          fontSize={fontSize}
+          onFontSizeChange={onFontSizeChange}
+          darkMode={darkMode}
+          onDarkModeChange={onDarkModeChange}
+          highContrast={highContrast}
+          onHighContrastChange={onHighContrastChange}
+        />
+      );
     case 'activity':
       return <Activity />;
     case 'journal':

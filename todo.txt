@@ -4,12 +4,10 @@ System:
 - Add settings for fonts, dark mode, accent colors, and other selected options.
 
 Members:
-- Hide the add-member form behind a button to reduce interface clutter.
-- Expand member customization with icons, colors, pronouns, and banners.
-- Add member directory card-size options.
 - Add active/front tracking, starting with one active member and supporting multiple later.
 - add confirmation for member deletion, possible (recently deleted section)
 - member sharing? like you share the id and you can plug it in and view a read only copy of it
+- member stats (last updated time, who updated it, etc)
 
 Data:
 - Add JSON import with options to choose specific data to import.

@@ -1,24 +1,106 @@
+import { useState } from 'react';
+import useJournal from '../hooks/useJournal.js';
+
 export default function Journal() {
-  const handleCreateEntry = () => {
-    window.alert('Journal entry creation is not implemented yet.');
+  const { entries, error, addEntry } = useJournal();
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmedTitle = title.trim();
+    const trimmedBody = body.trim();
+
+    if (!trimmedTitle || !trimmedBody) return;
+
+    addEntry({ title: trimmedTitle, body: trimmedBody });
+    setTitle('');
+    setBody('');
+    setSuccessMessage('Journal entry added.');
+    setIsFormOpen(false);
   };
 
   return (
-    <section className="placeholder-page">
+    <section className="placeholder-page journal-page">
       <header className="placeholder-header">
         <h1>Journal</h1>
         <p className="page-description">Member journal</p>
       </header>
-      <div className="placeholder-card">
-        <h2>Recent journal</h2>
-        <p>No journal yet.</p>
+      <div className="journal-toolbar">
+        <div>
+          {successMessage && (
+            <p className="export-message" role="status">
+              {successMessage}
+            </p>
+          )}
+          {error && (
+            <p className="storage-error" role="alert">
+              {error}
+            </p>
+          )}
+        </div>
         <button
+          aria-controls="journal-entry-form"
+          aria-expanded={isFormOpen}
           className="button-primary"
+          onClick={() => setIsFormOpen((isOpen) => !isOpen)}
           type="button"
-          onClick={handleCreateEntry}
         >
-          Create Journal Entry
+          {isFormOpen ? 'Close form' : 'New entry'}
         </button>
+      </div>
+      <div className={`journal-layout${isFormOpen ? ' has-entry-form' : ''}`}>
+        <form
+          hidden={!isFormOpen}
+          id="journal-entry-form"
+          className="placeholder-card journal-entry-form"
+          onSubmit={handleSubmit}
+        >
+          <h2>New entry</h2>
+          <label htmlFor="journal-title">Title</label>
+          <input
+            id="journal-title"
+            onChange={(event) => setTitle(event.target.value)}
+            required
+            value={title}
+          />
+          <label htmlFor="journal-body">Entry</label>
+          <textarea
+            id="journal-body"
+            onChange={(event) => setBody(event.target.value)}
+            required
+            rows={7}
+            value={body}
+          />
+          <button className="button-primary" type="submit">
+            Add entry
+          </button>
+        </form>
+        <section
+          className="journal-entries"
+          aria-labelledby="journal-entries-heading"
+        >
+          <h2 id="journal-entries-heading">Recent entries</h2>
+          {entries.length ? (
+            entries.map((entry) => (
+              <article className="journal-entry" key={entry.id}>
+                <header>
+                  <h3>{entry.title}</h3>
+                  {entry.createdAt && (
+                    <time dateTime={entry.createdAt}>
+                      {new Date(entry.createdAt).toLocaleString()}
+                    </time>
+                  )}
+                </header>
+                <p>{entry.body}</p>
+              </article>
+            ))
+          ) : (
+            <p className="journal-empty-state">No journal entries yet.</p>
+          )}
+        </section>
       </div>
     </section>
   );

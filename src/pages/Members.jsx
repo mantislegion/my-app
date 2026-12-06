@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import Member from '../members.jsx';
+import Member, {
+  getDefaultAvatarColor,
+  MemberAvatar,
+  MemberRoleTags,
+} from '../members.jsx';
+
+const MAX_MEMBER_COLUMNS = 8;
 
 export default function Members({ members, onSaveMember, onDeleteMember }) {
   const memberDialogRef = useRef(null);
+  const memberViewDialogRef = useRef(null);
   const [form, setForm] = useState({
     name: '',
     details: '',
@@ -11,6 +18,8 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
   });
   const [editingId, setEditingId] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [cardColumns, setCardColumns] = useState(1);
+  const [viewingMember, setViewingMember] = useState(null);
 
   useEffect(() => {
     const dialog = memberDialogRef.current;
@@ -19,6 +28,14 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
     if (isFormOpen && !dialog.open) dialog.showModal();
     if (!isFormOpen && dialog.open) dialog.close();
   }, [isFormOpen]);
+
+  useEffect(() => {
+    const dialog = memberViewDialogRef.current;
+    if (!dialog) return;
+
+    if (viewingMember && !dialog.open) dialog.showModal();
+    if (!viewingMember && dialog.open) dialog.close();
+  }, [viewingMember]);
 
   const resetForm = () => {
     setForm({ name: '', details: '', roles: '', pronouns: '' });
@@ -58,6 +75,28 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
     setIsFormOpen(true);
   };
 
+  const closeMemberView = () => {
+    const dialog = memberViewDialogRef.current;
+    if (dialog?.open) dialog.close();
+    setViewingMember(null);
+  };
+
+  const editViewedMember = (member) => {
+    closeMemberView();
+    startEditing(member);
+  };
+
+  const deleteViewedMember = (member) => {
+    closeMemberView();
+    if (editingId === member.id) closeForm();
+    onDeleteMember(member.id);
+  };
+
+  const updateAvatarColor = (member, avatarColor) => {
+    setViewingMember({ ...member, avatarColor });
+    onSaveMember({ avatarColor }, member.id);
+  };
+
   return (
     <section className="members-page" aria-labelledby="members-heading">
       <header className="members-header">
@@ -84,6 +123,90 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
         </div>
       </header>
       <div className="members-workspace">
+        <dialog
+          aria-labelledby="member-view-heading"
+          className="member-dialog"
+          onClose={() => setViewingMember(null)}
+          ref={memberViewDialogRef}
+        >
+          {viewingMember && (
+            <div className="member-view">
+              <div className="member-view-header">
+                <MemberAvatar
+                  color={viewingMember.avatarColor}
+                  name={viewingMember.name}
+                />
+                <div className="member-view-identity">
+                  <h2 id="member-view-heading">{viewingMember.name}</h2>
+                  {viewingMember.pronouns && (
+                    <span className="member-pronouns">
+                      {viewingMember.pronouns}
+                    </span>
+                  )}
+                </div>
+                <label className="member-color-picker">
+                  <span>Avatar color</span>
+                  <input
+                    aria-label={`Change ${viewingMember.name}'s avatar color`}
+                    onChange={(event) =>
+                      updateAvatarColor(viewingMember, event.target.value)
+                    }
+                    type="color"
+                    value={
+                      viewingMember.avatarColor ||
+                      getDefaultAvatarColor(viewingMember.name)
+                    }
+                  />
+                </label>
+              </div>
+              {viewingMember.roles && (
+                <section className="member-view-section">
+                  <h3>System roles</h3>
+                  <MemberRoleTags roles={viewingMember.roles} />
+                </section>
+              )}
+              {viewingMember.details && (
+                <section className="member-view-section">
+                  <h3>Description</h3>
+                  <p className="member-view-description">
+                    {viewingMember.details}
+                  </p>
+                </section>
+              )}
+              {!viewingMember.details && (
+                <section className="member-view-section">
+                  <h3>Description</h3>
+                  <p className="member-view-description empty">
+                    No description added.
+                  </p>
+                </section>
+              )}
+              <div className="member-view-actions member-actions">
+                <button
+                  className="button-primary"
+                  onClick={() => editViewedMember(viewingMember)}
+                  type="button"
+                >
+                  Edit
+                </button>
+                <button
+                  className="button-secondary"
+                  onClick={() => deleteViewedMember(viewingMember)}
+                  type="button"
+                >
+                  Remove
+                </button>
+                <button
+                  className="button-secondary"
+                  onClick={closeMemberView}
+                  type="button"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
+        </dialog>
         <dialog
           aria-labelledby="member-form-heading"
           className="member-dialog"
@@ -156,21 +279,51 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
           </form>
         </dialog>
         <section className="directory" aria-labelledby="directory-heading">
-         
-          <div className="members-list" id="members-list">
+          <div className="member-size-control">
+            <div className="member-size-heading">
+              <label htmlFor="member-card-size">Cards per row</label>
+              <output htmlFor="member-card-size">{cardColumns} per row</output>
+            </div>
+            <input
+              aria-valuetext={`${cardColumns} ${
+                cardColumns === 1 ? 'card' : 'cards'
+              } per row`}
+              id="member-card-size"
+              max={MAX_MEMBER_COLUMNS}
+              min="1"
+              onChange={(event) => setCardColumns(Number(event.target.value))}
+              step="1"
+              style={{
+                '--slider-progress': `${((cardColumns - 1) / (MAX_MEMBER_COLUMNS - 1)) * 100}%`,
+              }}
+              type="range"
+              value={cardColumns}
+            />
+            <div aria-hidden="true" className="member-size-ticks">
+              {Array.from({ length: MAX_MEMBER_COLUMNS }, (_, index) => (
+                <span
+                  className={index < cardColumns ? 'is-active' : ''}
+                  key={index + 1}
+                >
+                  {index + 1}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div
+            className="members-list"
+            id="members-list"
+            style={{ '--member-columns': cardColumns }}
+          >
             {members.length ? (
               members.map((member) => (
                 <Member
                   key={member.id}
                   name={member.name}
-                  details={member.details}
                   roles={member.roles}
                   pronouns={member.pronouns}
-                  onEdit={() => startEditing(member)}
-                  onDelete={() => {
-                    if (editingId === member.id) closeForm();
-                    onDeleteMember(member.id);
-                  }}
+                  avatarColor={member.avatarColor}
+                  onView={() => setViewingMember(member)}
                 />
               ))
             ) : (

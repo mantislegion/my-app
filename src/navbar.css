@@ -4,8 +4,8 @@
   display: flex;
   width: 210px;
   flex-direction: column;
-  border-right: 1px solid #e8e2eb;
-  background: rgb(250 248 251 / 92%);
+  border-right: 1px solid var(--color-border);
+  background: var(--color-sidebar-background);
   padding: 27px 16px;
   backdrop-filter: blur(12px);
 }
@@ -29,7 +29,7 @@
 }
 
 .brand-copy small {
-  color: #827a88;
+  color: var(--color-muted);
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -42,7 +42,7 @@
   place-items: center;
   border-radius: 11px;
   background: var(--color-accent);
-  color: white;
+  color: var(--color-button-text);
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -57,7 +57,7 @@
   border: 0;
   border-radius: 9px;
   background: transparent;
-  color: #625c68;
+  color: var(--color-nav-text);
   padding: 10px 12px;
   text-align: left;
   transition:
@@ -65,9 +65,13 @@
     color 150ms ease;
 }
 
+:root[data-contrast='high'] .nav-item {
+  border: 1px solid var(--color-border);
+}
+
 .nav-item:hover {
-  background: #f0ebf3;
-  color: #352b3d;
+  background: var(--color-surface-subtle);
+  color: var(--color-nav-hover-text);
 }
 
 .nav-item[aria-current='page'] {
@@ -81,7 +85,7 @@
     position: relative;
     width: 100%;
     border-right: 0;
-    border-bottom: 1px solid #e8e2eb;
+    border-bottom: 1px solid var(--color-border);
     padding: 14px 18px 12px;
   }
 

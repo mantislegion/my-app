@@ -6,6 +6,8 @@ import './members.css';
 import './placeholder.css';
 import Page from './pages/Page.jsx';
 import useMembers from './hooks/useMembers.js';
+import useFontSize from './hooks/useFontSize.js';
+import useDisplayPreferences from './hooks/useDisplayPreferences.js';
 
 const NAV_ITEMS = [
   ['profile', 'System'],
@@ -13,12 +15,19 @@ const NAV_ITEMS = [
   ['activity', 'Activity'],
   ['journal', 'Journal'],
   ['settings', 'Settings'],
-
 ];
 
 function App() {
   const [page, setPage] = useState('members');
   const { members, error, saveMember, deleteMember } = useMembers();
+  const { fontSize, setFontSize, error: fontSizeError } = useFontSize();
+  const {
+    darkMode,
+    highContrast,
+    setDarkMode,
+    setHighContrast,
+    error: displayPreferencesError,
+  } = useDisplayPreferences();
 
   return (
     <div className="app-shell">
@@ -29,11 +38,27 @@ function App() {
             {error}
           </p>
         )}
+        {fontSizeError && (
+          <p className="storage-error" role="alert">
+            {fontSizeError}
+          </p>
+        )}
+        {displayPreferencesError && (
+          <p className="storage-error" role="alert">
+            {displayPreferencesError}
+          </p>
+        )}
         <Page
           currentPage={page}
           members={members}
           onSaveMember={saveMember}
           onDeleteMember={deleteMember}
+          fontSize={fontSize}
+          onFontSizeChange={setFontSize}
+          darkMode={darkMode}
+          onDarkModeChange={setDarkMode}
+          highContrast={highContrast}
+          onHighContrastChange={setHighContrast}
         />
       </main>
     </div>
