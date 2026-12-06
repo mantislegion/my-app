@@ -1,149 +1,83 @@
 # Headmates
 
-Headmates is a desktop app for organizing system and member information. It is built with Electron, React, and Vite.
+Headmates is a desktop application for organizing information about a plural system and its members. It is built with Electron, React, and Vite.
 
-The app currently provides a member directory, local data storage, and a JSON export for the app's browser storage. System profile, activity, journal, and additional settings views are still in progress.
+## Overview
 
-## Features
+Headmates provides a simple local workspace for:
 
-### Members
+- Creating and organizing system member profiles
+- Recording names, pronouns, descriptions, and roles
+- Customizing member avatars and directory card sizes
+- Adding and viewing journal entries
+- Choosing custom terms for "member" and "system"
+- Adjusting text size, dark mode, and high-contrast settings
+- Exporting stored app data as JSON
 
-- Create named member entries
-- Store optional pronouns, descriptions, and system roles
-- Edit and remove existing members
-- See the number of members in the directory
-- Access a modal add/edit form from the members page
+Data is stored locally with browser local storage. It is not currently synced or shared through a server.
 
-### Data
+## Current Features
 
-- Member data is saved automatically in the app's local storage
-- Invalid or unreadable saved data is reported in the app instead of silently replacing it
-- Settings includes a JSON export for all local storage entries
+Members
 
-### Interface
+- Add, edit, view, and remove member profiles
+- Assign pronouns, notes, roles, and avatar colors
+- View member counts and adjust cards per row
+- Load and save member data with local storage
 
-- Desktop window built with Electron
-- React-based navigation with separate System, Headmates, Activity, Journal, and Settings views
-- Application menu hidden for a cleaner desktop interface
-- Responsive Vite-powered renderer
+Journal
 
-## Technology
+- Add new journal entries
+- View recent entries with titles and timestamps
 
-- [Electron](https://www.electronjs.org/) for the desktop shell
-- [Electron Forge](https://www.electronforge.io/) for development and packaging
-- [React](https://react.dev/) for the interface
-- [Vite](https://vite.dev/) for the main and renderer builds
-- [oxlint](https://oxc.rs/docs/guide/usage/linter.html) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) for linting and formatting
+Settings
 
-## Requirements
+- Customize the terminology used throughout the app
+- Adjust global font size
+- Enable dark mode or high contrast
+- Export all local storage data as a JSON file
 
-- Node.js with npm
-- Platform-specific build tools may be required when packaging Linux distributions or native Windows installers
+System and Activity pages are present but remain in an early or placeholder state.
 
 ## Getting Started
 
+Requirements:
+
+- Node.js
+- npm
+
 Install dependencies:
 
-```powershell
+```
 npm install
 ```
 
 Start the app in development mode:
 
-```powershell
+```
 npm start
 ```
 
-Electron Forge starts Vite and opens the desktop window. Changes to the React renderer and source files are picked up by the development server.
+## Commands
 
-## Available Scripts
+- npm start: start the app in development mode
+- npm run package: package the app for the current platform
+- npm run make: create platform-specific distributables
+- npm run release: publish a release with Electron Forge
+- npm run lint: run lint and formatting checks
+- npm run lint:fix: apply available lint fixes and formatting
 
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the app in development mode |
-| `npm run package` | Package the app for the current platform |
-| `npm run make` | Create platform-specific distributables |
-| `npm run release` | Publish a release using Electron Forge |
-| `npm run lint` | Check source files with oxlint and oxfmt |
-| `npm run lint:fix` | Apply available lint fixes and formatting |
+## Planned Work
 
-## Packaging
+The main upcoming features are:
 
-Create a packaged application:
-
-```powershell
-npm run package
-```
-
-Create installers or distributables:
-
-```powershell
-npm run make
-```
-
-Electron Forge is configured with these makers:
-
-- Windows: Squirrel
-- macOS: ZIP
-- Linux: DEB and RPM
-
-Some makers only produce output on a supported host platform.
-
-## Data Storage
-
-Members are stored in `localStorage` under the `members` key as a JSON array:
-
-```json
-[
-  {
-    "id": "unique-generated-id",
-    "name": "Member name",
-    "pronouns": "they/them",
-    "details": "Optional notes",
-    "roles": "host, protector"
-  }
-]
-```
-
-New IDs are generated with `crypto.randomUUID()`. Because this app uses browser local storage through Electron, the storage belongs to the app on the current device. It is not currently synced to a server or shared between devices.
-
-Open **Settings**, then use **Export storage data** to download a JSON copy of all local storage entries. The export filename includes the export date.
-
-## Project Structure
-
-```text
-.
-|-- forge.config.mjs          Electron Forge and maker configuration
-|-- index.html               Electron renderer entry document
-|-- src/
-|   |-- main.js              Electron main process
-|   |-- renderer.jsx         React application entry point
-|   |-- hooks/
-|   |   `-- useMembers.js    Member state and localStorage persistence
-|   |-- pages/
-|   |   |-- Members.jsx      Member directory
-|   |   |-- Profile.jsx      Placeholder system profile page
-|   |   |-- Activity.jsx     Placeholder activity page
-|   |   |-- Journal.jsx      Placeholder journal page
-|   |   `-- Settings.jsx     Storage export settings
-|   `-- *.css                App and component styles
-|-- vite.main.config.mjs     Vite config for the Electron main process
-`-- vite.renderer.config.mjs Vite config for the React renderer
-```
-
-## Roadmap
-
-Planned and partially planned work includes:
-
-- Editable system profile and terminology preferences
-- Fonts, dark mode, accent colors, and additional settings
-- Member icons, colors, banners, directory card sizes, and active/front tracking
-- Member deletion confirmation and recently deleted members
-- Read-only member sharing
-- JSON import with selective data import
-- Server synchronization
-- Journal entry creation, editing, deletion, and member associations
+- Editable system profiles and additional appearance options
+- Journal editing, deletion, and member associations
+- Member deletion confirmation, recovery, archiving, and activity details
+- Fronting and active-member tracking
+- JSON import and compatibility with other plural applications
+- Server synchronization and read-only member sharing
 
 ## License
 
-This project is licensed under the MIT License.
+MIT

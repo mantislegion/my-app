@@ -7,6 +7,9 @@ export default function Settings({
   onDarkModeChange,
   highContrast,
   onHighContrastChange,
+  terminology,
+  onMemberTermChange,
+  onSystemTermChange,
 }) {
   const [exportMessage, setExportMessage] = useState('');
   const [exportError, setExportError] = useState('');
@@ -53,9 +56,40 @@ export default function Settings({
     <section className="placeholder-page">
       <header className="placeholder-header">
         <h1>Settings</h1>
-        <p className="page-description">Preferences for this system.</p>
+        <p className="page-description">
+          Preferences for this {terminology.systemTerm.toLowerCase()}.
+        </p>
       </header>
       <div className="settings-cards">
+        <section
+          className="placeholder-card"
+          aria-labelledby="terminology-heading"
+        >
+          <h2 id="terminology-heading">Terminology</h2>
+          <p>Choose the words this app uses for people and the larger group.</p>
+          <div className="terminology-settings">
+            <label htmlFor="member-term">
+              Member term
+              <input
+                id="member-term"
+                onChange={(event) => onMemberTermChange(event.target.value)}
+                placeholder="Member"
+                type="text"
+                value={terminology.memberTerm}
+              />
+            </label>
+            <label htmlFor="system-term">
+              System term
+              <input
+                id="system-term"
+                onChange={(event) => onSystemTermChange(event.target.value)}
+                placeholder="System"
+                type="text"
+                value={terminology.systemTerm}
+              />
+            </label>
+          </div>
+        </section>
         <section
           className="placeholder-card"
           aria-labelledby="accessibility-heading"

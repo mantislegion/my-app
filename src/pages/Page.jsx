@@ -15,10 +15,13 @@ export default function Page({
   onDarkModeChange,
   highContrast,
   onHighContrastChange,
+  terminology,
+  onMemberTermChange,
+  onSystemTermChange,
 }) {
   switch (currentPage) {
     case 'profile':
-      return <Profile />;
+      return <Profile terminology={terminology} />;
     case 'settings':
       return (
         <Settings
@@ -28,12 +31,15 @@ export default function Page({
           onDarkModeChange={onDarkModeChange}
           highContrast={highContrast}
           onHighContrastChange={onHighContrastChange}
+          terminology={terminology}
+          onMemberTermChange={onMemberTermChange}
+          onSystemTermChange={onSystemTermChange}
         />
       );
     case 'activity':
-      return <Activity />;
+      return <Activity terminology={terminology} />;
     case 'journal':
-      return <Journal />;
+      return <Journal terminology={terminology} />;
     case 'members':
     default:
       return (
@@ -41,6 +47,7 @@ export default function Page({
           members={members}
           onSaveMember={onSaveMember}
           onDeleteMember={onDeleteMember}
+          terminology={terminology}
         />
       );
   }

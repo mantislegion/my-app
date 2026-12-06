@@ -8,10 +8,14 @@ import Page from './pages/Page.jsx';
 import useMembers from './hooks/useMembers.js';
 import useFontSize from './hooks/useFontSize.js';
 import useDisplayPreferences from './hooks/useDisplayPreferences.js';
+import useTerminology, {
+  capitalizeTerm,
+  pluralizeTerm,
+} from './hooks/useTerminology.js';
 
 const NAV_ITEMS = [
-  ['profile', 'System'],
-  ['members', 'Headmates'],
+  ['profile', null],
+  ['members', null],
   ['activity', 'Activity'],
   ['journal', 'Journal'],
   ['settings', 'Settings'],
@@ -28,10 +32,26 @@ function App() {
     setHighContrast,
     error: displayPreferencesError,
   } = useDisplayPreferences();
+  const {
+    memberTerm,
+    systemTerm,
+    setMemberTerm,
+    setSystemTerm,
+    error: terminologyError,
+  } = useTerminology();
+  const terminology = { memberTerm, systemTerm };
+  const navItems = NAV_ITEMS.map(([page, label]) => [
+    page,
+    page === 'profile'
+      ? capitalizeTerm(systemTerm)
+      : page === 'members'
+        ? capitalizeTerm(pluralizeTerm(memberTerm))
+        : label,
+  ]);
 
   return (
     <div className="app-shell">
-      <Navbar currentPage={page} onNavigate={setPage} />
+      <Navbar currentPage={page} navItems={navItems} onNavigate={setPage} />
       <main className="app-content">
         {error && (
           <p className="storage-error" role="alert">
@@ -48,6 +68,11 @@ function App() {
             {displayPreferencesError}
           </p>
         )}
+        {terminologyError && (
+          <p className="storage-error" role="alert">
+            {terminologyError}
+          </p>
+        )}
         <Page
           currentPage={page}
           members={members}
@@ -59,17 +84,21 @@ function App() {
           onDarkModeChange={setDarkMode}
           highContrast={highContrast}
           onHighContrastChange={setHighContrast}
+          terminology={terminology}
+          onMemberTermChange={setMemberTerm}
+          onSystemTermChange={setSystemTerm}
+          navItems={navItems}
         />
       </main>
     </div>
   );
 }
 
-function Navbar({ currentPage, onNavigate }) {
+function Navbar({ currentPage, onNavigate, navItems }) {
   return (
     <aside className="sidebar">
       <nav className="nav-links" aria-label="Main navigation">
-        {NAV_ITEMS.map(([page, label]) => (
+        {navItems.map(([page, label]) => (
           <button
             className="nav-item"
             type="button"

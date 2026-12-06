@@ -4,10 +4,21 @@ import Member, {
   MemberAvatar,
   MemberRoleTags,
 } from '../members.jsx';
+import { capitalizeTerm, pluralizeTerm } from '../hooks/useTerminology.js';
 
 const MAX_MEMBER_COLUMNS = 8;
 
-export default function Members({ members, onSaveMember, onDeleteMember }) {
+export default function Members({
+  members,
+  onSaveMember,
+  onDeleteMember,
+  terminology,
+}) {
+  const memberTerm = terminology.memberTerm;
+  const memberTermTitle = capitalizeTerm(memberTerm);
+  const memberTermsTitle = capitalizeTerm(pluralizeTerm(memberTerm));
+  const systemTerm = terminology.systemTerm;
+  const systemTermTitle = capitalizeTerm(systemTerm);
   const memberDialogRef = useRef(null);
   const memberViewDialogRef = useRef(null);
   const [form, setForm] = useState({
@@ -101,14 +112,16 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
     <section className="members-page" aria-labelledby="members-heading">
       <header className="members-header">
         <div>
-          <h1 id="members-heading">Members</h1>
+          <h1 id="members-heading">{memberTermsTitle}</h1>
           <p className="page-description">
-            add members to your system; customize them to your will
+            add {pluralizeTerm(memberTerm).toLowerCase()} to your{' '}
+            {systemTerm.toLowerCase()}; customize them to your will
           </p>
         </div>
         <div className="members-header-actions">
           <span className="member-count">
-            {members.length} {members.length === 1 ? 'Member' : 'Members'}
+            {members.length}{' '}
+            {members.length === 1 ? memberTermTitle : memberTermsTitle}
           </span>
           <button
             className="button-primary"
@@ -118,7 +131,7 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
               setIsFormOpen(true);
             }}
           >
-            Add Member
+            Add {memberTermTitle}
           </button>
         </div>
       </header>
@@ -161,7 +174,7 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
               </div>
               {viewingMember.roles && (
                 <section className="member-view-section">
-                  <h3>System roles</h3>
+                  <h3>{systemTermTitle} roles</h3>
                   <MemberRoleTags roles={viewingMember.roles} />
                 </section>
               )}
@@ -216,7 +229,9 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
           <form className="member-form" onSubmit={handleSubmit}>
             <div className="form-heading">
               <h2 className="member-form-title" id="member-form-heading">
-                {editingId == null ? 'Add a Member' : 'Edit Member'}
+                {editingId == null
+                  ? `Add a ${memberTermTitle}`
+                  : `Edit ${memberTermTitle}`}
               </h2>
               <p>Add notes. Roles are optional.</p>
             </div>
@@ -249,13 +264,13 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
                 onChange={(event) =>
                   setForm({ ...form, details: event.target.value })
                 }
-                placeholder="Notes about this Member"
+                placeholder={`Notes about this ${memberTermTitle}`}
                 rows={2}
                 value={form.details}
               />
             </label>
             <label>
-              System roles
+              {systemTermTitle} roles
               <input
                 onChange={(event) =>
                   setForm({ ...form, roles: event.target.value })
@@ -266,7 +281,7 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
             </label>
             <div className="member-actions">
               <button className="button-primary" type="submit">
-                {editingId == null ? 'Add Member' : 'Save changes'}
+                {editingId == null ? `Add ${memberTermTitle}` : 'Save changes'}
               </button>
               <button
                 className="button-secondary"
@@ -324,10 +339,13 @@ export default function Members({ members, onSaveMember, onDeleteMember }) {
                   pronouns={member.pronouns}
                   avatarColor={member.avatarColor}
                   onView={() => setViewingMember(member)}
+                  term={memberTerm}
                 />
               ))
             ) : (
-              <p className="empty-state">no members</p>
+              <p className="empty-state">
+                no {pluralizeTerm(memberTerm).toLowerCase()}
+              </p>
             )}
           </div>
         </section>

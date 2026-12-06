@@ -1,19 +1,60 @@
-System:
-- Add a system profile page with name, tag, description, and optional stats.
-- Add terminology preferences and persist them to local storage.
-- Add settings for fonts, dark mode, accent colors, and other selected options.
+# TODO
 
-Members:
-- Add active/front tracking, starting with one active member and supporting multiple later.
-- add confirmation for member deletion, possible (recently deleted section)
-- member sharing? like you share the id and you can plug it in and view a read only copy of it
-- member stats (last updated time, who updated it, etc)
+## Phase 1: Core UI and Local Features
 
-Data:
-- Add JSON import with options to choose specific data to import.
-- eventually, sync to a server
+### System
+- [ ] Create a system profile page.
+  - [ ] Add a system name.
+  - [ ] Add a system tag.
+  - [ ] Add a system description.
+  - [ ] Add optional system stats.
+- [ ] Add terminology preferences.
+- [ ] Persist terminology preferences to local storage.
 
-Journals:
-- Add journal creation. (right now button just does a popup)
-- Link journal entries to one or more members.
-- Implement basic journal entry CRUD.
+### Settings
+- [ ] Add font preferences.
+  - [ ] Serif
+  - [ ] Sans serif
+  - [ ] Dyslexia-friendly
+  - [ ] Decorative/fancy
+
+### Journals
+- [ ] Add journal entry editing.
+- [ ] Add journal entry deletion.
+- [ ] Allow linking journal entries to one or more members.
+
+### Members
+- [ ] Add confirmation before deleting a member.
+- [ ] Add a recently deleted section for possible member recovery.
+- [ ] Add archived members.
+- [ ] Add member activity stats.
+  - [ ] Last updated time
+  - [ ] Last updated by
+
+## Phase 2: Intermediate Fronting Features
+
+- [ ] Add fronting/front tracking.
+- [ ] Support one active member at first.
+- [ ] Add support for multiple active members later.
+- [ ] Add an option to share the current front with others.
+
+## Phase 3: Data Import and Export
+
+- [ ] Add JSON import.
+- [ ] Let users choose which data types to import.
+- [ ] Import data from other plural apps.
+  - [ ] OurCana/OurKitty
+  - [ ] PluralSpace
+  - [ ] PluralBuddy
+  - [ ] PluralKit
+  - [ ] Octocon
+  - [ ] Simply Plural
+  - [ ] OpenPlural/PluralPort
+- [ ] Add JSON export for local backups.
+
+## Phase 4: Server and Sharing Features
+
+- [ ] Add server synchronization.
+- [ ] Evaluate PluralSync as a synchronization option.
+- [ ] Add member sharing through a shareable ID.
+- [ ] Add read-only member profile viewing.

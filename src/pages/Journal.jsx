@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import useJournal from '../hooks/useJournal.js';
+import { capitalizeTerm } from '../hooks/useTerminology.js';
 
-export default function Journal() {
+export default function Journal({ terminology }) {
   const { entries, error, addEntry } = useJournal();
+  const memberTerm = capitalizeTerm(terminology.memberTerm);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
@@ -26,7 +28,7 @@ export default function Journal() {
     <section className="placeholder-page journal-page">
       <header className="placeholder-header">
         <h1>Journal</h1>
-        <p className="page-description">Member journal</p>
+        <p className="page-description">{memberTerm} journal</p>
       </header>
       <div className="journal-toolbar">
         <div>

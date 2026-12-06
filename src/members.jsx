@@ -95,12 +95,13 @@ export default function Member({
   pronouns,
   onActive,
   onView,
+  term = 'Member',
 }) {
   return (
     <article className="member-card">
       <div
         aria-haspopup="dialog"
-        aria-label={`View ${name} member card`}
+        aria-label={`View ${name} ${term.toLowerCase()} card`}
         className="member-card-content"
         onClick={onView}
         onKeyDown={(event) => {
