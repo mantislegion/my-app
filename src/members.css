@@ -82,6 +82,26 @@
   );
 }
 
+.member-confirmation {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+}
+
+.member-confirmation h2,
+.member-confirmation p {
+  margin: 0;
+}
+
+.member-confirmation h2 {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.member-confirmation p {
+  color: var(--color-muted);
+}
+
 .member-view-header {
   display: flex;
   align-items: center;

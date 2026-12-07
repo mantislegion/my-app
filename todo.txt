@@ -15,10 +15,10 @@
 ### Journals
 - [ ] Add journal entry editing.
 - [ ] Add journal entry deletion.
+- [ ] add ability to search journals
 - [ ] Allow linking journal entries to one or more members.
 
 ### Members
-- [ ] Add confirmation before deleting a member.
 - [ ] Add a recently deleted section for possible member recovery.
 - [ ] Add archived members.
 - [ ] Add member activity stats.

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import useJournal from '../hooks/useJournal.js';
-import { capitalizeTerm } from '../hooks/useTerminology.js';
+import { capitalizeTerm, pluralizeTerm } from '../hooks/useTerminology.js';
 
 export default function Journal({ terminology }) {
   const { entries, error, addEntry } = useJournal();
@@ -98,7 +98,7 @@ export default function Journal({ terminology }) {
                   )}
                 </header>
                 <p>{entry.body}</p>
-                <p>{entry.linkedMembers?.join(', ') || 'No linked members'}</p> {/*style this better */}
+                <p>{entry.linkedMembers?.join(', ') || `No linked ${pluralizeTerm(memberTerm)}`}</p> {/*style this better */}
               </article>
             ))
           ) : (

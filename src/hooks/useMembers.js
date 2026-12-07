@@ -80,7 +80,6 @@ export default function useMembers() {
   };
 
   const deleteMember = (id) => {
-    // add pop-up confirmation here in the future
     setMemberState((currentState) => ({
       ...currentState,
       members: currentState.members.filter((member) => member.id !== id),

@@ -144,3 +144,26 @@ vite.config.ts.timestamp-*
 
 # Electron-Forge
 out/
+
+# IDE and editor files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Visual Studio local state
+.vs/
+
+# macOS and Windows files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local environment overrides
+.env.local
+.env.*.local

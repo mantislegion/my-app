@@ -21,6 +21,7 @@ export default function Members({
   const systemTermTitle = capitalizeTerm(systemTerm);
   const memberDialogRef = useRef(null);
   const memberViewDialogRef = useRef(null);
+  const memberRemovalDialogRef = useRef(null);
   const [form, setForm] = useState({
     name: '',
     details: '',
@@ -31,6 +32,7 @@ export default function Members({
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [cardColumns, setCardColumns] = useState(1);
   const [viewingMember, setViewingMember] = useState(null);
+  const [pendingRemoval, setPendingRemoval] = useState(null);
 
   useEffect(() => {
     const dialog = memberDialogRef.current;
@@ -47,6 +49,14 @@ export default function Members({
     if (viewingMember && !dialog.open) dialog.showModal();
     if (!viewingMember && dialog.open) dialog.close();
   }, [viewingMember]);
+
+  useEffect(() => {
+    const dialog = memberRemovalDialogRef.current;
+    if (!dialog) return;
+
+    if (pendingRemoval && !dialog.open) dialog.showModal();
+    if (!pendingRemoval && dialog.open) dialog.close();
+  }, [pendingRemoval]);
 
   const resetForm = () => {
     setForm({ name: '', details: '', roles: '', pronouns: '' });
@@ -97,10 +107,17 @@ export default function Members({
     startEditing(member);
   };
 
-  const deleteViewedMember = (member) => {
+  const requestMemberRemoval = (member) => {
     closeMemberView();
-    if (editingId === member.id) closeForm();
-    onDeleteMember(member.id);
+    setPendingRemoval(member);
+  };
+
+  const confirmMemberRemoval = () => {
+    if (!pendingRemoval) return;
+
+    if (editingId === pendingRemoval.id) closeForm();
+    onDeleteMember(pendingRemoval.id);
+    setPendingRemoval(null);
   };
 
   const updateAvatarColor = (member, avatarColor) => {
@@ -204,7 +221,7 @@ export default function Members({
                 </button>
                 <button
                   className="button-secondary"
-                  onClick={() => deleteViewedMember(viewingMember)}
+                  onClick={() => requestMemberRemoval(viewingMember)}
                   type="button"
                 >
                   Remove
@@ -215,6 +232,41 @@ export default function Members({
                   type="button"
                 >
                   Close
+                </button>
+              </div>
+            </div>
+          )}
+        </dialog>
+        <dialog
+          aria-labelledby="member-removal-heading"
+          className="member-dialog"
+          onClose={() => setPendingRemoval(null)}
+          ref={memberRemovalDialogRef}
+        >
+          {pendingRemoval && (
+            <div className="member-confirmation">
+              <h2 id="member-removal-heading">
+                Remove {pendingRemoval.name}?
+              </h2>
+              <p>
+                This will permanently remove this {memberTerm.toLowerCase()}.
+                This action cannot be undone.
+              </p>
+              <div className="member-actions">
+                <button
+                  className="button-primary"
+                  onClick={confirmMemberRemoval}
+                  type="button"
+                >
+                  Remove {memberTermTitle}
+                </button>
+                <button
+                  autoFocus
+                  className="button-secondary"
+                  onClick={() => setPendingRemoval(null)}
+                  type="button"
+                >
+                  Cancel
                 </button>
               </div>
             </div>
@@ -347,7 +399,9 @@ export default function Members({
                 no {pluralizeTerm(memberTerm).toLowerCase()}
               </p>
             )}
-                      <button
+ 
+          </div> <br/>
+                               <button
             className="button-primary"
             type="button"
             onClick={() => {
@@ -358,7 +412,6 @@ export default function Members({
             Archived {pluralizeTerm(memberTerm).toLowerCase()}
           
           </button>
-          </div>
         </section>
       </div>
     </section>
