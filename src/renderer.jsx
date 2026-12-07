@@ -97,6 +97,18 @@ function App() {
 function Navbar({ currentPage, onNavigate, navItems }) {
   return (
     <aside className="sidebar">
+      <header className="sidebar-header">
+        <h1>Headmates</h1>
+        <p className="sidebar-description">
+          A {capitalizeTerm(navItems[0][1])} app
+        </p>
+      </header>
+      <input
+        className="member-switcher"
+        type="text" //make this options not text
+        placeholder="Switch member (wip)"
+        aria-label="Switch member"
+      />
       <nav className="nav-links" aria-label="Main navigation">
         {navItems.map(([page, label]) => (
           <button

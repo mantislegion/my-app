@@ -15,6 +15,16 @@ export default function Profile({ terminology }) {
         <h2>{systemTerm} details</h2>
         <p>{systemTerm} details aren't editable yet.</p>
       </div>
+      {/*
+       add forms for system details
+        -   name/moniker
+        -  description
+        -  pronouns
+        -  avatar photo
+        -  tag
+        -  color
+      */}
     </section>
+
   );
 }

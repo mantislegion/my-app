@@ -7,16 +7,10 @@
   - [ ] Add a system name.
   - [ ] Add a system tag.
   - [ ] Add a system description.
-  - [ ] Add optional system stats.
-- [ ] Add terminology preferences.
-- [ ] Persist terminology preferences to local storage.
+  - [ ] system stats? maybe
 
 ### Settings
-- [ ] Add font preferences.
-  - [ ] Serif
-  - [ ] Sans serif
-  - [ ] Dyslexia-friendly
-  - [ ] Decorative/fancy
+- [ ] 
 
 ### Journals
 - [ ] Add journal entry editing.
@@ -34,8 +28,8 @@
 ## Phase 2: Intermediate Fronting Features
 
 - [ ] Add fronting/front tracking.
-- [ ] Support one active member at first.
-- [ ] Add support for multiple active members later.
+  - [ ] Support one active member at first.
+  - [ ] Add support for multiple active members later.
 - [ ] Add an option to share the current front with others.
 
 ## Phase 3: Data Import and Export
@@ -43,7 +37,7 @@
 - [ ] Add JSON import.
 - [ ] Let users choose which data types to import.
 - [ ] Import data from other plural apps.
-  - [ ] OurCana/OurKitty
+  - [ ] Ourcana/OurKitty
   - [ ] PluralSpace
   - [ ] PluralBuddy
   - [ ] PluralKit

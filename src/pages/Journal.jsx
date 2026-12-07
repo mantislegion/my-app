@@ -43,7 +43,8 @@ export default function Journal({ terminology }) {
             </p>
           )}
         </div>
-        <button
+        <button //make full width
+          aria-label={isFormOpen ? 'Close journal entry form' : 'Open journal entry form'}
           aria-controls="journal-entry-form"
           aria-expanded={isFormOpen}
           className="button-primary"
@@ -97,6 +98,7 @@ export default function Journal({ terminology }) {
                   )}
                 </header>
                 <p>{entry.body}</p>
+                <p>{entry.linkedMembers?.join(', ') || 'No linked members'}</p> {/*style this better */}
               </article>
             ))
           ) : (

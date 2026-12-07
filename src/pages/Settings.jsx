@@ -53,7 +53,7 @@ export default function Settings({
   };
 
   return (
-    <section className="placeholder-page">
+    <section className="placeholder-page"> {/*make these full width*/}
       <header className="placeholder-header">
         <h1>Settings</h1>
         <p className="page-description">
@@ -132,6 +132,25 @@ export default function Settings({
               title="Dark mode"
             />
           </div>
+          <div className="font-choices">
+            <p>Choose a font for the app interface.</p>
+            <label htmlFor="font-choice">
+              Font choice
+              <select
+                id="font-choice"
+                onChange={(event) => {
+                  document.body.style.fontFamily = event.target.value;
+                }}
+                value={getComputedStyle(document.body).fontFamily}
+              >
+                <option value="system-ui, sans-serif">System UI</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Courier New', monospace">Courier New</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="'Open Dyslexic', serif">Open Dyslexic (wip)</option>
+              </select>
+            </label>
+          </div>
         </section>
         <section className="placeholder-card" aria-labelledby="data-heading">
           <h2 id="data-heading">Your data</h2>
@@ -153,7 +172,16 @@ export default function Settings({
               {exportError}
             </p>
           )}
+          {/*import from other apps json/unique storage files */}
+          <h2 id="import-heading">Import data</h2>
+          <p>importing data is not yet implemented</p>
+
+          {/* <h2>Reset data</h2>*/}
+          <h2 id="reset-heading">Reset all data</h2>
+          <p>resetting/clearing data is not yet implemented</p>
         </section>
+
+
       </div>
     </section>
   );

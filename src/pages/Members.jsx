@@ -347,6 +347,17 @@ export default function Members({
                 no {pluralizeTerm(memberTerm).toLowerCase()}
               </p>
             )}
+                      <button
+            className="button-primary"
+            type="button"
+            onClick={() => {
+              //open archived members page here
+              //make button full width and centered
+            }}
+          >
+            Archived {pluralizeTerm(memberTerm).toLowerCase()}
+          
+          </button>
           </div>
         </section>
       </div>

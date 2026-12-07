@@ -23,10 +23,11 @@
 .members-header h1,
 .placeholder-header h1 {
   margin: 0;
-  font-size: 2.15rem;
-  font-weight: 650;
-  letter-spacing: 0.045em;
-  line-height: 1.2;
+  color: var(--color-strong);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
 }
 
 .member-count {
