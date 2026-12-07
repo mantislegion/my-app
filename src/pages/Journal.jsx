@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import useJournal from '../hooks/useJournal.js';
 import { capitalizeTerm, pluralizeTerm } from '../hooks/useTerminology.js';
+import MarkdownText from '../MarkdownText.jsx';
 
 export default function Journal({ terminology }) {
   const { entries, error, addEntry } = useJournal();
@@ -44,7 +45,9 @@ export default function Journal({ terminology }) {
           )}
         </div>
         <button //make full width
-          aria-label={isFormOpen ? 'Close journal entry form' : 'Open journal entry form'}
+          aria-label={
+            isFormOpen ? 'Close journal entry form' : 'Open journal entry form'
+          }
           aria-controls="journal-entry-form"
           aria-expanded={isFormOpen}
           className="button-primary"
@@ -77,6 +80,15 @@ export default function Journal({ terminology }) {
             rows={7}
             value={body}
           />
+          <small className="markdown-hint">
+            Markdown formatting supported.
+          </small>
+          {body.trim() && (
+            <div className="markdown-preview">
+              <span className="markdown-preview-label">Entry preview</span>
+              <MarkdownText content={body} />
+            </div>
+          )}
           <button className="button-primary" type="submit">
             Add entry
           </button>
@@ -97,8 +109,15 @@ export default function Journal({ terminology }) {
                     </time>
                   )}
                 </header>
-                <p>{entry.body}</p>
-                <p>{entry.linkedMembers?.join(', ') || `No linked ${pluralizeTerm(memberTerm)}`}</p> {/*style this better */}
+                <MarkdownText
+                  className="journal-markdown"
+                  content={entry.body}
+                />
+                <p>
+                  {entry.linkedMembers?.join(', ') ||
+                    `No linked ${pluralizeTerm(memberTerm)}`}
+                </p>{' '}
+                {/*style this better */}
               </article>
             ))
           ) : (

@@ -6,6 +6,7 @@ import './members.css';
 import './placeholder.css';
 import Page from './pages/Page.jsx';
 import useMembers from './hooks/useMembers.js';
+import useSystemProfile from './hooks/useSystemProfile.js';
 import useFontSize from './hooks/useFontSize.js';
 import useDisplayPreferences from './hooks/useDisplayPreferences.js';
 import useTerminology, {
@@ -24,6 +25,11 @@ const NAV_ITEMS = [
 function App() {
   const [page, setPage] = useState('members');
   const { members, error, saveMember, deleteMember } = useMembers();
+  const {
+    profile: systemProfile,
+    error: systemProfileError,
+    updateSystemProfile,
+  } = useSystemProfile();
   const { fontSize, setFontSize, error: fontSizeError } = useFontSize();
   const {
     darkMode,
@@ -58,6 +64,11 @@ function App() {
             {error}
           </p>
         )}
+        {systemProfileError && (
+          <p className="storage-error" role="alert">
+            {systemProfileError}
+          </p>
+        )}
         {fontSizeError && (
           <p className="storage-error" role="alert">
             {fontSizeError}
@@ -75,6 +86,8 @@ function App() {
         )}
         <Page
           currentPage={page}
+          systemProfile={systemProfile}
+          onSystemProfileChange={updateSystemProfile}
           members={members}
           onSaveMember={saveMember}
           onDeleteMember={deleteMember}

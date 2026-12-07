@@ -6,6 +6,8 @@ import Settings from './Settings.jsx';
 
 export default function Page({
   currentPage,
+  systemProfile,
+  onSystemProfileChange,
   members,
   onSaveMember,
   onDeleteMember,
@@ -21,7 +23,13 @@ export default function Page({
 }) {
   switch (currentPage) {
     case 'profile':
-      return <Profile terminology={terminology} />;
+      return (
+        <Profile
+          terminology={terminology}
+          profile={systemProfile}
+          onProfileChange={onSystemProfileChange}
+        />
+      );
     case 'settings':
       return (
         <Settings

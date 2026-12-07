@@ -5,6 +5,7 @@ import Member, {
   MemberRoleTags,
 } from '../members.jsx';
 import { capitalizeTerm, pluralizeTerm } from '../hooks/useTerminology.js';
+import MarkdownText from '../MarkdownText.jsx';
 
 const MAX_MEMBER_COLUMNS = 8;
 
@@ -198,9 +199,10 @@ export default function Members({
               {viewingMember.details && (
                 <section className="member-view-section">
                   <h3>Description</h3>
-                  <p className="member-view-description">
-                    {viewingMember.details}
-                  </p>
+                  <MarkdownText
+                    className="member-view-description"
+                    content={viewingMember.details}
+                  />
                 </section>
               )}
               {!viewingMember.details && (
@@ -245,9 +247,7 @@ export default function Members({
         >
           {pendingRemoval && (
             <div className="member-confirmation">
-              <h2 id="member-removal-heading">
-                Remove {pendingRemoval.name}?
-              </h2>
+              <h2 id="member-removal-heading">Remove {pendingRemoval.name}?</h2>
               <p>
                 This will permanently remove this {memberTerm.toLowerCase()}.
                 This action cannot be undone.
@@ -320,7 +320,16 @@ export default function Members({
                 rows={2}
                 value={form.details}
               />
+              <small className="markdown-hint">
+                Markdown formatting supported.
+              </small>
             </label>
+            {form.details.trim() && (
+              <div className="markdown-preview">
+                <span className="markdown-preview-label">Notes preview</span>
+                <MarkdownText content={form.details} />
+              </div>
+            )}
             <label>
               {systemTermTitle} roles
               <input
@@ -399,9 +408,9 @@ export default function Members({
                 no {pluralizeTerm(memberTerm).toLowerCase()}
               </p>
             )}
- 
-          </div> <br/>
-                               <button
+          </div>{' '}
+          <br />
+          <button
             className="button-primary"
             type="button"
             onClick={() => {
@@ -410,7 +419,6 @@ export default function Members({
             }}
           >
             Archived {pluralizeTerm(memberTerm).toLowerCase()}
-          
           </button>
         </section>
       </div>
